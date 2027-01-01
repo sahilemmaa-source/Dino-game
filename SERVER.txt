@@ -1,0 +1,30 @@
+DINO RUN - server (server/server.js)
+====================================
+One dependency-free Node (18+) process. It serves the game files AND the hidden API under /api, so every player on every phone
+lands in the same leaderboard. The page only draws; every score, name, photo and congratulation is checked here.
+
+Run
+  npm start                      (package.json is included; there is nothing to install)
+  node server/server.js
+  PORT=8787 HOST=0.0.0.0 ORIGINS=https://yourdomain.com TRUST_PROXY=1 node server/server.js
+
+Settings (environment variables)
+  PORT          port to listen on (default 8787)
+  HOST          address to listen on (default 0.0.0.0)
+  SITE          folder with the game files (default: the folder above server/)
+  DATA_DIR      where db.json and the photos are kept (default server/data) - put this on a disk that survives restarts
+  ORIGINS       comma-separated sites allowed to call the API from another address (leave empty when game and server share one address)
+  TRUST_PROXY   1 when a proxy / CDN / load balancer sits in front, so the real player address (X-Forwarded-For) is used for limits
+  MAX_ACCOUNTS  most players kept (default 5,000,000)
+
+Health check for hosts that ask for one: GET /api/ping  ->  {"ok":1}
+
+Behind a static host
+  Netlify / Cloudflare Pages: edit _redirects (replace YOUR-BACKEND-HOST), or use functions/api with the variable DINO_BACKEND.
+  Vercel: edit vercel.json.   Start the server with ORIGINS=https://YOUR-SITE TRUST_PROXY=1.
+
+Scale - honest note
+  This server keeps players in memory and writes them to one file, with rate limits and caps, so it stays up when many people
+  arrive at once; a single process comfortably serves a lot of players, but it is NOT a crore-user database. For that size keep the
+  same API and swap the store block at the top of server.js (the part marked "the store") for Redis or Postgres, and run several
+  copies behind a load balancer. Nothing else in the file touches the disk except the photo files.
