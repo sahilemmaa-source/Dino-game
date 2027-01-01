@@ -1,0 +1,48 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https: wss:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+/index.html
+  Cache-Control: no-store
+/sw.js
+  Cache-Control: no-cache
+/config.js
+  Cache-Control: no-cache
+/core/sim.js
+  Cache-Control: no-cache
+/pixel.js
+  Cache-Control: no-cache
+/net.js
+  Cache-Control: no-cache
+/fx.js
+  Cache-Control: no-cache
+/sheets.js
+  Cache-Control: no-cache
+/audio.js
+  Cache-Control: no-cache
+/share.js
+  Cache-Control: no-cache
+/game.js
+  Cache-Control: no-cache
+/panels.js
+  Cache-Control: no-cache
+/board.js
+  Cache-Control: no-cache
+/social.js
+  Cache-Control: no-cache
+/live.js
+  Cache-Control: no-cache
+/race.js
+  Cache-Control: no-cache
+/island.js
+  Cache-Control: no-cache
+/nav.js
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
+/icons/*
+  Cache-Control: public, max-age=86400

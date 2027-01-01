@@ -1,0 +1,3 @@
+# Netlify / Cloudflare Pages: send the game's hidden API to your Node server (server/server.js) and keep everything else static.
+# Replace YOUR-BACKEND-HOST, and start the server with  ORIGINS=https://YOUR-SITE  TRUST_PROXY=1  node server/server.js
+/api/*  https://YOUR-BACKEND-HOST/api/:splat  200

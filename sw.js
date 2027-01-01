@@ -1,0 +1,5 @@
+// offline support: network first, cache fallback (works with data off). The shared leaderboard (/api) is never cached here.
+const V='dino-run-v3',F=['./','index.html','style.css','config.js','core/sim.js','pixel.js','net.js','fx.js','sheets.js','audio.js','share.js','game.js','panels.js','board.js','social.js','live.js','race.js','island.js','nav.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','og.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(F.map(u=>c.add(u).catch(()=>0)))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.indexOf('/api/')>=0)return;e.respondWith(fetch(r).then(res=>{if(res&&res.ok){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
